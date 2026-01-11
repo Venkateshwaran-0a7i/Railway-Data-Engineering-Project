@@ -1,8 +1,8 @@
-\# 🚆 Railway Data Engineering Project
+# 🚆 Railway Data Engineering Project
 
 
 
-\## 📌 Overview
+## 📌 Overview
 
 
 
@@ -18,7 +18,7 @@ The primary objective is to derive operational insights, identify patterns in tr
 
 
 
-\## 🎯 Objectives
+## 🎯 Objectives
 
 
 
@@ -46,10 +46,10 @@ Produce a reproducible and extensible analytical workflow
 
 
 
-\## 🗂️ Project Structure
+## 🗂️ Project Structure
 
 
-
+```yaml
 railway-data-engineering/
 
 │
@@ -77,40 +77,26 @@ railway-data-engineering/
 ├── requirements.txt
 
 └── README.md
+```
+
+
+## 🧩 Project Breakdown
 
 
 
-\## 🧩 Project Breakdown
-
-
-
-Level 1: Data Exploration \& Basic Operations
-
-
+### Level 1: Data Exploration \& Basic Operations
 
 Load and inspect the dataset
 
-
-
 Examine schema, data types, and missing values
-
-
 
 Compute basic statistics:
 
-
-
 Total number of trains
-
-
 
 Unique source and destination stations
 
-
-
 Most frequent routes
-
-
 
 Perform data cleaning:
 
@@ -126,7 +112,7 @@ Standardize station naming conventions
 
 
 
-Level 2: Data Transformation \& Aggregation
+### Level 2: Data Transformation \& Aggregation
 
 
 
@@ -156,7 +142,7 @@ Weekday vs Weekend classification
 
 
 
-Level 3: Advanced Data Analysis
+### Level 3: Advanced Data Analysis
 
 
 
@@ -178,7 +164,7 @@ Generate insights with operational and planning relevance
 
 
 
-Level 4: Data Visualization \& Reporting
+### Level 4: Data Visualization \& Reporting
 
 
 
@@ -208,7 +194,7 @@ Translate data patterns into actionable insights
 
 
 
-\## ⚙️ Tech Stack
+## ⚙️ Tech Stack
 
 
 
@@ -250,7 +236,7 @@ Jupyter Notebook – Interactive analysis environment
 
 
 
-\## 📊 Outputs
+## 📊 Outputs
 
 
 
@@ -270,7 +256,7 @@ Categorization of train operations (Weekday vs Weekend)
 
 
 
-\## 📑 Reporting
+## 📑 Reporting
 
 
 
@@ -290,7 +276,7 @@ A structured report summarizing findings and recommendations
 
 
 
-\## 🔮 Future Enhancements
+## 🔮 Future Enhancements
 
 
 
@@ -314,7 +300,7 @@ Predictive modeling for train demand trends
 
 
 
-\## 🤝 Contributing
+## 🤝 Contributing
 
 
 
@@ -338,7 +324,7 @@ Submit a pull request
 
 
 
-\## 📜 License
+## 📜 License
 
 
 
