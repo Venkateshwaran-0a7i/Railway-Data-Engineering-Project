@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Railway Data Engineering Project</title>
+
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: rgba(255, 255, 255, 0.06);
+      --text: #e8eefc;
+      --muted: rgba(232, 238, 252, 0.72);
+      --border: rgba(255, 255, 255, 0.12);
+      --accent: #4f9cff;
+      --accent2: #7c5cff;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(1200px 600px at 20% 0%, rgba(79,156,255,0.25), transparent 60%),
+                  radial-gradient(900px 500px at 80% 10%, rgba(124,92,255,0.18), transparent 55%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: auto;
+      padding: 48px 0;
+    }
+
+    header {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 18px;
+      align-items: center;
+      padding: 28px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .badge {
+      display: inline-flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      color: var(--muted);
+      padding: 8px 12px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      width: fit-content;
+      margin-bottom: 12px;
+    }
+
+    .title {
+      font-size: clamp(26px, 3.2vw, 44px);
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 75ch;
+    }
+
+    .cta {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      font-weight: 600;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.09);
+      text-decoration: none;
+    }
+
+    .btn.primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      border: none;
+    }
+
+    .grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      grid-column: span 6;
+      padding: 22px;
+      border-radius: 20px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+    }
+
+    .card.full {
+      grid-column: span 12;
+    }
+
+    h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    ul {
+      margin-top: 10px;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    code, pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    pre {
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      overflow-x: auto;
+      font-size: 13px;
+      color: rgba(232, 238, 252, 0.9);
+    }
+
+    .pill-row {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      font-size: 13px;
+      color: rgba(232, 238, 252, 0.86);
+      padding: 7px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    footer {
+      margin-top: 22px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      padding: 16px 0;
+    }
+
+    @media (max-width: 900px) {
+      header {
+        grid-template-columns: 1fr;
+      }
+      .cta {
+        justify-content: flex-start;
+      }
+      .card {
+        grid-column: span 12;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <div class="badge">🚆 Data Engineering • ETL • Analytics</div>
+        <div class="title">Railway Data Engineering Project</div>
+        <div class="subtitle">
+          End-to-end data engineering project built to process railway-related datasets using Python,
+          transformation logic, and structured reporting for analytics and business insights.
+        </div>
+
+        <div class="pill-row">
+          <div class="pill">Python</div>
+          <div class="pill">ETL</div>
+          <div class="pill">Data Cleaning</div>
+          <div class="pill">Analytics</div>
+          <div class="pill">Reporting</div>
+        </div>
+      </div>
+
+      <div class="cta">
+        <a class="btn primary" href="https://github.com/Venkateshwaran-0a7i/Railway-Data-Engineering-Project" target="_blank">
+          🔗 View GitHub Repo
+        </a>
+        <a class="btn" href="./README.md" target="_blank">
+          📄 README
+        </a>
+        <a class="btn" href="./Railway_Data_Engineering_Report.pdf" target="_blank">
+          📑 Project Report
+        </a>
+        <a class="btn" href="./Railway_Processed_data.ipynb" target="_blank">
+          📓 Notebook
+        </a>
+      </div>
+    </header>
+
+    <section class="grid">
+      <div class="card">
+        <h2>📌 Project Objective</h2>
+        <p>
+          Build a structured data engineering pipeline for railway data to perform cleaning, transformation,
+          validation, and final reporting. The focus is to convert raw datasets into analysis-ready data.
+        </p>
+      </div>
+
+      <div class="card">
+        <h2>🧠 What This Project Covers</h2>
+        <ul>
+          <li>Raw dataset ingestion and inspection</li>
+          <li>Data cleaning (null handling, duplicates, formatting)</li>
+          <li>Feature engineering / transformations</li>
+          <li>Processed dataset export for analytics</li>
+          <li>Project report for documentation</li>
+        </ul>
+      </div>
+
+      <div class="card full">
+        <h2>🛠️ Tech Stack</h2>
+        <ul>
+          <li><b>Python:</b> ETL logic, transformations, automation</li>
+          <li><b>Pandas / NumPy:</b> Data cleaning and preprocessing</li>
+          <li><b>Jupyter Notebook:</b> Experimentation + reporting</li>
+          <li><b>CSV:</b> Input/Output dataset format</li>
+          <li><b>Documentation:</b> PDF report + README</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h2>📂 Dataset</h2>
+        <p>
+          The dataset includes railway-related operational or informational fields.
+          (Update this section if you want exact column names shown here.)
+        </p>
+        <pre>
+Example:
+- train_name
+- train_number
+- station
+- arrival_time
+- departure_time
+- route
+- distance
+- status
+        </pre>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ Pipeline Flow</h2>
+        <p>High-level workflow of the project:</p>
+        <pre>
+Raw CSV → Data Cleaning → Transformation → Validation → Processed Output → Report
+        </pre>
+      </div>
+
+      <div class="card full">
+        <h2>📌 Repository Structure</h2>
+        <pre>
+Railway-Data-Engineering-Project/
+│
+├── README.md
+├── Railway_info.csv
+├── Railway_Processed_data.ipynb
+├── data.ipynb
+├── Railway_Data_Engineering_Report.pdf
+└── index.html
+        </pre>
+      </div>
+
+      <div class="card full">
+        <h2>🚀 How to Run</h2>
+        <ul>
+          <li>Clone the repository</li>
+          <li>Open <code>Railway_Processed_data.ipynb</code> in Jupyter Notebook</li>
+          <li>Run all cells to generate processed outputs</li>
+          <li>Check results in the report and README</li>
+        </ul>
+      </div>
+
+      <div class="card full">
+        <h2>📬 Contact</h2>
+        <p>
+          For collaboration or feedback, connect through GitHub profile.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      Portfolio Project • Railway Data Engineering • Built with Python & ETL
+    </footer>
+  </div>
+</body>
+</html>
